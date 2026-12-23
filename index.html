@@ -24,8 +24,11 @@
       --radius: 16px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 14px; padding-bottom: 40px; }
+    body { background: var(--bg); color: var(--text); padding: 14px; padding-bottom: 92px; }
     .container { max-width: 640px; margin: 0 auto; }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
+
     .hero {
       background: linear-gradient(135deg, #0f766e, #2563eb);
       color: #fff;
@@ -34,8 +37,8 @@
       margin-bottom: 14px;
       box-shadow: 0 10px 25px rgba(15, 118, 110, 0.2);
     }
-    .hero h1 { font-size: 1.35rem; margin-bottom: 6px; }
-    .hero p { font-size: 0.9rem; opacity: 0.9; margin-bottom: 14px; }
+    .hero h1 { font-size: 1.3rem; margin-bottom: 6px; }
+    .hero p { font-size: 0.88rem; opacity: 0.92; margin-bottom: 12px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .btn {
       border: none; border-radius: 12px; padding: 10px 14px; font-size: 0.9rem;
@@ -45,6 +48,7 @@
     .btn-glass { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-primary { background: var(--primary); color: #fff; }
+
     .stats { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
     .stat-card {
       background: var(--card); border-radius: var(--radius); padding: 16px;
@@ -55,13 +59,14 @@
       background: linear-gradient(135deg, #0f766e, #059669); color: #fff; border: none;
     }
     .stat-label { font-size: 0.9rem; color: var(--muted); margin-bottom: 4px; }
-    .stat-card.highlight .stat-label { color: rgba(255,255,255,0.9); }
+    .stat-card.highlight .stat-label { color: rgba(255,255,255,0.92); }
     .stat-value { font-size: 1.65rem; font-weight: 800; }
     .factor-box { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
     .factor-box input {
-      width: 68px; border: none; border-radius: 8px; padding: 4px 8px;
+      width: 72px; border: none; border-radius: 8px; padding: 4px 8px;
       font-size: 0.95rem; font-weight: 700; text-align: center; color: #0f766e;
     }
+
     .card {
       background: var(--card); border-radius: var(--radius); padding: 16px;
       margin-bottom: 14px; border: 1px solid var(--border);
@@ -71,10 +76,11 @@
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .form-grid input, .form-grid select, .search-bar input, .search-bar select {
       width: 100%; padding: 10px 12px; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 0.95rem; background: #f8fafc;
+      border-radius: 10px; font-size: 0.95rem; background: #f8fafc; color: var(--text);
     }
     .form-grid button { grid-column: 1 / -1; }
     .search-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+
     .level-block { margin-bottom: 14px; }
     .level-header {
       display: flex; justify-content: space-between; align-items: center;
@@ -87,15 +93,98 @@
       margin-bottom: 6px; border: 1px solid var(--border);
     }
     .student-info { font-weight: 600; font-size: 0.95rem; }
-    .student-amount { font-weight: 800; color: var(--primary); margin-left: 10px; }
+    .student-amount { font-weight: 800; color: var(--primary); margin-left: 8px; }
     .student-actions { display: flex; align-items: center; gap: 6px; }
     .icon-btn {
       border: none; background: #fff; border: 1px solid var(--border);
       border-radius: 8px; padding: 6px 9px; cursor: pointer; font-size: 0.85rem;
     }
     .icon-btn.del { color: var(--danger); }
+
+    /* Calculator Styles */
+    .calc-display {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: left;
+      direction: ltr;
+      margin-bottom: 12px;
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      word-break: break-all;
+    }
+    .calc-expr { font-size: 1rem; color: #94a3b8; min-height: 22px; }
+    .calc-res { font-size: 2rem; font-weight: 800; color: #2dd4bf; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      direction: ltr;
+    }
+    .calc-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 16px 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .calc-btn:active { transform: scale(0.95); }
+    .calc-btn.op { background: #ccfbf1; color: #0f766e; }
+    .calc-btn.eq { background: #0f766e; color: #fff; grid-column: span 2; }
+    .calc-btn.clr { background: #ffe4e6; color: #e11d48; }
+    .quick-calc-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .quick-calc-row input {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 0.95rem; background: #f8fafc;
+    }
+
+    /* Bottom Navigation Menu */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px 10px;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+      z-index: 50;
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .nav-item.active {
+      color: var(--primary);
+      background: #f0fdfa;
+    }
+    .nav-icon { font-size: 1.25rem; }
+
     .toast {
-      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
       background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
       font-size: 0.9rem; display: none; z-index: 99;
     }
@@ -103,75 +192,147 @@
 </head>
 <body>
   <div class="container">
-    <div class="hero">
-      <h1>📚 تتبع مستحقات التلاميذ</h1>
-      <p>حساب المجموع الكلي والحصة الصافية تلقائياً حسب كل مستوى</p>
-      <div class="hero-actions">
-        <button class="btn btn-glass" onclick="copySummary()">📋 نسخ الملخص (واتساب)</button>
-        <button class="btn btn-danger" onclick="resetData()">🔄 إعادة اللائحة الأصلية</button>
-      </div>
-    </div>
 
-    <div class="stats">
-      <div class="stat-card">
-        <div>
-          <div class="stat-label">المجموع الكلي</div>
-          <div class="stat-value"><span id="totalAmount">0</span> درهم</div>
+    <!-- TAB 1: HOME & STATS -->
+    <div id="tab-home" class="tab-view active">
+      <div class="hero">
+        <h1>📚 تتبع مستحقات التلاميذ</h1>
+        <p>حساب المجموع الكلي والحصة الصافية تلقائياً حسب كل مستوى</p>
+        <div class="hero-actions">
+          <button class="btn btn-glass" onclick="copySummary()">📋 نسخ الملخص (واتساب)</button>
+          <button class="btn btn-danger" onclick="resetData()">🔄 إعادة اللائحة الأصلية</button>
         </div>
-        <div style="font-size:1.4rem;color:#2563eb;font-weight:800;">Σ</div>
       </div>
 
-      <div class="stat-card highlight">
-        <div>
-          <div class="stat-label">الحصة الصافية (المجموع × <span id="factorLabel">0.6</span>)</div>
-          <div class="stat-value"><span id="netAmount">0</span> درهم</div>
-          <div class="factor-box">
-            <span style="font-size:0.85rem;">المعامل:</span>
-            <input type="number" step="0.05" id="factorInput" value="0.6" oninput="updateFactor(this.value)" />
+      <div class="stats">
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">المجموع الكلي</div>
+            <div class="stat-value"><span id="totalAmount">0</span> درهم</div>
+          </div>
+          <div style="font-size:1.5rem;color:#2563eb;font-weight:800;">Σ</div>
+        </div>
+
+        <div class="stat-card highlight">
+          <div>
+            <div class="stat-label">الحصة الصافية (المجموع × <span id="factorLabel">0.6</span>)</div>
+            <div class="stat-value"><span id="netAmount">0</span> درهم</div>
+            <div class="factor-box">
+              <span style="font-size:0.85rem;">المعامل:</span>
+              <input type="number" step="0.05" id="factorInput" value="0.6" oninput="updateFactor(this.value)" />
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="stat-card">
-        <div>
-          <div class="stat-label">عدد التلاميذ</div>
-          <div class="stat-value"><span id="studentCount">0</span> تلميذ</div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-label">عدد التلاميذ</div>
+            <div class="stat-value"><span id="studentCount">0</span> تلميذ</div>
+          </div>
+          <div style="font-size:1.5rem;">👥</div>
         </div>
-        <div style="font-size:1.4rem;">👥</div>
+      </div>
+
+      <div class="card">
+        <h2>➕ إضافة تلميذ جديد</h2>
+        <div class="form-grid">
+          <input type="text" id="newName" placeholder="اسم التلميذ" />
+          <input type="number" id="newAmount" placeholder="المبلغ (درهم)" />
+          <select id="newLevel" style="grid-column: 1 / -1;">
+            <option value="1AC">1AC</option>
+            <option value="3AC">3AC</option>
+            <option value="TC">TC</option>
+            <option value="1Bac">1Bac</option>
+            <option value="2Bac">2Bac</option>
+          </select>
+          <button class="btn btn-primary" onclick="addStudent()">إضافة التلميذ</button>
+        </div>
       </div>
     </div>
 
-    <div class="card">
-      <h2>➕ إضافة تلميذ جديد</h2>
-      <div class="form-grid">
-        <input type="text" id="newName" placeholder="اسم التلميذ" />
-        <input type="number" id="newAmount" placeholder="المبلغ (درهم)" />
-        <select id="newLevel" style="grid-column: 1 / -1;">
-          <option value="1AC">1AC</option>
-          <option value="3AC">3AC</option>
-          <option value="TC">TC</option>
-          <option value="1Bac">1Bac</option>
-          <option value="2Bac">2Bac</option>
-        </select>
-        <button class="btn btn-primary" onclick="addStudent()">إضافة التلميذ</button>
+    <!-- TAB 2: STUDENTS LIST -->
+    <div id="tab-list" class="tab-view">
+      <div class="card">
+        <h2>👥 لائحة التلاميذ</h2>
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="بحث بالاسم..." oninput="render()" />
+          <select id="filterLevel" onchange="render()" style="max-width: 110px;">
+            <option value="ALL">الكل</option>
+            <option value="1AC">1AC</option>
+            <option value="3AC">3AC</option>
+            <option value="TC">TC</option>
+            <option value="1Bac">1Bac</option>
+            <option value="2Bac">2Bac</option>
+          </select>
+        </div>
+        <div id="studentsList"></div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="search-bar">
-        <input type="text" id="searchInput" placeholder="بحث بالاسم..." oninput="render()" />
-        <select id="filterLevel" onchange="render()" style="max-width: 110px;">
-          <option value="ALL">الكل</option>
-          <option value="1AC">1AC</option>
-          <option value="3AC">3AC</option>
-          <option value="TC">TC</option>
-          <option value="1Bac">1Bac</option>
-          <option value="2Bac">2Bac</option>
-        </select>
+    <!-- TAB 3: FREE CALCULATOR -->
+    <div id="tab-calc" class="tab-view">
+      <div class="card">
+        <h2>🧮 آلة حاسبة حرة</h2>
+        <div class="calc-display">
+          <div class="calc-expr" id="calcExpr">0</div>
+          <div class="calc-res" id="calcRes">0</div>
+        </div>
+        <div class="calc-grid">
+          <button class="calc-btn clr" onclick="calcClear()">C</button>
+          <button class="calc-btn op" onclick="calcDel()">⌫</button>
+          <button class="calc-btn op" onclick="calcAppend('%')">%</button>
+          <button class="calc-btn op" onclick="calcAppend('/')">÷</button>
+
+          <button class="calc-btn" onclick="calcAppend('7')">7</button>
+          <button class="calc-btn" onclick="calcAppend('8')">8</button>
+          <button class="calc-btn" onclick="calcAppend('9')">9</button>
+          <button class="calc-btn op" onclick="calcAppend('*')">×</button>
+
+          <button class="calc-btn" onclick="calcAppend('4')">4</button>
+          <button class="calc-btn" onclick="calcAppend('5')">5</button>
+          <button class="calc-btn" onclick="calcAppend('6')">6</button>
+          <button class="calc-btn op" onclick="calcAppend('-')">−</button>
+
+          <button class="calc-btn" onclick="calcAppend('1')">1</button>
+          <button class="calc-btn" onclick="calcAppend('2')">2</button>
+          <button class="calc-btn" onclick="calcAppend('3')">3</button>
+          <button class="calc-btn op" onclick="calcAppend('+')">+</button>
+
+          <button class="calc-btn" onclick="calcAppend('0')">0</button>
+          <button class="calc-btn" onclick="calcAppend('.')">.</button>
+          <button class="calc-btn eq" onclick="calcEval()">=</button>
+        </div>
       </div>
-      <div id="studentsList"></div>
+
+      <div class="card">
+        <h2>⚡ حساب سريع (مبلغ × نسبة)</h2>
+        <div class="quick-calc-row">
+          <input type="number" id="quickAmount" placeholder="المبلغ (مثلاً 2439)" oninput="updateQuickCalc()" />
+          <input type="number" step="0.05" id="quickFactor" value="0.6" placeholder="المعامل (مثلاً 0.6)" oninput="updateQuickCalc()" />
+        </div>
+        <div style="font-size:1.1rem;font-weight:800;color:#0f766e;text-align:center;padding:8px;background:#f0fdfa;border-radius:10px;">
+          النتيجة: <span id="quickResult">0</span> درهم
+        </div>
+      </div>
     </div>
+
   </div>
+
+  <!-- BOTTOM MENU -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
+      <span class="nav-icon">🏠</span>
+      <span>الرئيسية</span>
+    </button>
+    <button class="nav-item" id="nav-list" onclick="switchTab('list')">
+      <span class="nav-icon">👥</span>
+      <span>التلاميذ</span>
+    </button>
+    <button class="nav-item" id="nav-calc" onclick="switchTab('calc')">
+      <span class="nav-icon">🧮</span>
+      <span>الحاسبة</span>
+    </button>
+  </nav>
 
   <div class="toast" id="toast"></div>
 
@@ -197,9 +358,26 @@
       { id: 18, level: "1Bac", name: "آدم", amount: 170 }
     ];
     const LEVELS = ["1AC", "3AC", "TC", "1Bac", "2Bac"];
-    let students = JSON.parse(localStorage.getItem("students_data_v1")) || INITIAL_DATA;
-    let factor = parseFloat(localStorage.getItem("students_factor_v1")) || 0.6;
+
+    let students;
+    try {
+      const saved = JSON.parse(localStorage.getItem("students_data_v1"));
+      students = Array.isArray(saved) && saved.length > 0 ? saved : JSON.parse(JSON.stringify(INITIAL_DATA));
+    } catch (e) {
+      students = JSON.parse(JSON.stringify(INITIAL_DATA));
+    }
+
+    let factor = parseFloat(localStorage.getItem("students_factor_v1"));
+    if (isNaN(factor)) factor = 0.6;
     document.getElementById("factorInput").value = factor;
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + tab).classList.add("active");
+      document.getElementById("nav-" + tab).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
     function save() {
       localStorage.setItem("students_data_v1", JSON.stringify(students));
@@ -210,7 +388,7 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.style.display = "block";
-      setTimeout(() => (t.style.display = "none"), 2200);
+      setTimeout(() => { t.style.display = "none"; }, 2200);
     }
 
     function updateFactor(val) {
@@ -226,7 +404,10 @@
       const name = document.getElementById("newName").value.trim();
       const amount = parseFloat(document.getElementById("newAmount").value);
       const level = document.getElementById("newLevel").value;
-      if (!name || isNaN(amount)) return showToast("عمر الاسم والمبلغ مزيان");
+      if (!name || isNaN(amount)) {
+        showToast("عمر الاسم والمبلغ مزيان");
+        return;
+      }
       students.push({ id: Date.now(), name, amount, level });
       document.getElementById("newName").value = "";
       document.getElementById("newAmount").value = "";
@@ -273,20 +454,15 @@
     function copySummary() {
       const total = students.reduce((acc, s) => acc + s.amount, 0);
       const net = +(total * factor).toFixed(2);
-      let text = "📚 *ملخص مستحقات التلاميذ*
-
-";
+      let text = "📚 *ملخص مستحقات التلاميذ*\n\n";
       LEVELS.forEach(lvl => {
         const list = students.filter(s => s.level === lvl);
         if (!list.length) return;
         const lvlSum = list.reduce((a, b) => a + b.amount, 0);
-        text += `*${lvl}:* ${lvlSum} درهم (${list.length} تلاميذ)
-`;
+        text += "*" + lvl + ":* " + lvlSum + " درهم (" + list.length + " تلاميذ)\n";
       });
-      text += `
-*المجموع الكلي:* ${total} درهم`;
-      text += `
-*الحصة الصافية (× ${factor}):* ${net} درهم`;
+      text += "\n*المجموع الكلي:* " + total + " درهم";
+      text += "\n*الحصة الصافية (× " + factor + "):* " + net + " درهم";
       navigator.clipboard.writeText(text).then(() => showToast("تنسخ الملخص لواتساب 📋"));
     }
 
@@ -311,32 +487,77 @@
         const lvlSum = list.reduce((a, b) => a + b.amount, 0);
         const block = document.createElement("div");
         block.className = "level-block";
-        block.innerHTML = `
-          <div class="level-header">
-            <span>${lvl} (${list.length})</span>
-            <span>${lvlSum} درهم</span>
-          </div>
-          ${list.map(s => `
-            <div class="student-row">
-              <div class="student-info">${s.name}</div>
-              <div class="student-actions">
-                <span class="student-amount">${s.amount} DH</span>
-                <button class="icon-btn" onclick="editStudent(${s.id})">✏️</button>
-                <button class="icon-btn del" onclick="deleteStudent(${s.id})">🗑️</button>
-              </div>
-            </div>
-          `).join("")}
-        `;
+        block.innerHTML =
+          '<div class="level-header">' +
+            '<span>' + lvl + ' (' + list.length + ')</span>' +
+            '<span>' + lvlSum + ' درهم</span>' +
+          '</div>' +
+          list.map(s =>
+            '<div class="student-row">' +
+              '<div class="student-info">' + s.name + '</div>' +
+              '<div class="student-actions">' +
+                '<span class="student-amount">' + s.amount + ' DH</span>' +
+                '<button class="icon-btn" onclick="editStudent(' + s.id + ')">✏️</button>' +
+                '<button class="icon-btn del" onclick="deleteStudent(' + s.id + ')">🗑️</button>' +
+              '</div>' +
+            '</div>'
+          ).join("");
         container.appendChild(block);
       });
     }
 
+    // Free Calculator Logic
+    let calcInput = "";
+    function updateCalcUI(resText) {
+      document.getElementById("calcExpr").textContent = calcInput || "0";
+      if (resText !== undefined) {
+        document.getElementById("calcRes").textContent = resText;
+      }
+    }
+    function calcAppend(ch) {
+      calcInput += ch;
+      updateCalcUI();
+    }
+    function calcClear() {
+      calcInput = "";
+      updateCalcUI("0");
+    }
+    function calcDel() {
+      calcInput = calcInput.slice(0, -1);
+      updateCalcUI();
+    }
+    function calcEval() {
+      if (!calcInput) return;
+      try {
+        const sanitized = calcInput.replace(/%/g, "/100");
+        const result = Function('"use strict";return (' + sanitized + ')')();
+        if (typeof result === "number" && isFinite(result)) {
+          const rounded = +result.toFixed(4);
+          updateCalcUI(rounded);
+          calcInput = String(rounded);
+        } else {
+          updateCalcUI("خطأ");
+        }
+      } catch (e) {
+        updateCalcUI("خطأ");
+      }
+    }
+
+    function updateQuickCalc() {
+      const a = parseFloat(document.getElementById("quickAmount").value);
+      const f = parseFloat(document.getElementById("quickFactor").value);
+      if (isNaN(a) || isNaN(f)) {
+        document.getElementById("quickResult").textContent = "0";
+        return;
+      }
+      document.getElementById("quickResult").textContent = +(a * f).toFixed(2);
+    }
+
     render();
 
-    // Register Service Worker for PWA install
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
   </script>

@@ -1,7 +1,7 @@
 {
   "name": "حساب التلاميذ",
   "short_name": "التلاميذ",
-  "description": "تطبيق تتبع مستحقات التلاميذ وحساب الحصة الصافية تلقائياً",
+  "description": "تطبيق تتبع مستحقات التلاميذ مع آلة حاسبة وحساب الحصة الصافية تلقائياً",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f1f5f9",
