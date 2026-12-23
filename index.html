@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="التلاميذ" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <title>حساب التلاميذ</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-light: #14b8a6;
+      --danger: #e11d48;
+      --border: #e2e8f0;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 14px; padding-bottom: 40px; }
+    .container { max-width: 640px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #0f766e, #2563eb);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.2);
+    }
+    .hero h1 { font-size: 1.35rem; margin-bottom: 6px; }
+    .hero p { font-size: 0.9rem; opacity: 0.9; margin-bottom: 14px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: none; border-radius: 12px; padding: 10px 14px; font-size: 0.9rem;
+      font-weight: 600; cursor: pointer; transition: transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-glass { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .stats { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
+    .stat-card {
+      background: var(--card); border-radius: var(--radius); padding: 16px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.05); border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .stat-card.highlight {
+      background: linear-gradient(135deg, #0f766e, #059669); color: #fff; border: none;
+    }
+    .stat-label { font-size: 0.9rem; color: var(--muted); margin-bottom: 4px; }
+    .stat-card.highlight .stat-label { color: rgba(255,255,255,0.9); }
+    .stat-value { font-size: 1.65rem; font-weight: 800; }
+    .factor-box { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+    .factor-box input {
+      width: 68px; border: none; border-radius: 8px; padding: 4px 8px;
+      font-size: 0.95rem; font-weight: 700; text-align: center; color: #0f766e;
+    }
+    .card {
+      background: var(--card); border-radius: var(--radius); padding: 16px;
+      margin-bottom: 14px; border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 12px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .form-grid input, .form-grid select, .search-bar input, .search-bar select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 0.95rem; background: #f8fafc;
+    }
+    .form-grid button { grid-column: 1 / -1; }
+    .search-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+    .level-block { margin-bottom: 14px; }
+    .level-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 12px; background: #e2e8f0; border-radius: 10px; margin-bottom: 8px;
+      font-weight: 700; font-size: 0.95rem;
+    }
+    .student-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; background: #f8fafc; border-radius: 10px;
+      margin-bottom: 6px; border: 1px solid var(--border);
+    }
+    .student-info { font-weight: 600; font-size: 0.95rem; }
+    .student-amount { font-weight: 800; color: var(--primary); margin-left: 10px; }
+    .student-actions { display: flex; align-items: center; gap: 6px; }
+    .icon-btn {
+      border: none; background: #fff; border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 9px; cursor: pointer; font-size: 0.85rem;
+    }
+    .icon-btn.del { color: var(--danger); }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.9rem; display: none; z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>📚 تتبع مستحقات التلاميذ</h1>
+      <p>حساب المجموع الكلي والحصة الصافية تلقائياً حسب كل مستوى</p>
+      <div class="hero-actions">
+        <button class="btn btn-glass" onclick="copySummary()">📋 نسخ الملخص (واتساب)</button>
+        <button class="btn btn-danger" onclick="resetData()">🔄 إعادة اللائحة الأصلية</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">المجموع الكلي</div>
+          <div class="stat-value"><span id="totalAmount">0</span> درهم</div>
+        </div>
+        <div style="font-size:1.4rem;color:#2563eb;font-weight:800;">Σ</div>
+      </div>
+
+      <div class="stat-card highlight">
+        <div>
+          <div class="stat-label">الحصة الصافية (المجموع × <span id="factorLabel">0.6</span>)</div>
+          <div class="stat-value"><span id="netAmount">0</span> درهم</div>
+          <div class="factor-box">
+            <span style="font-size:0.85rem;">المعامل:</span>
+            <input type="number" step="0.05" id="factorInput" value="0.6" oninput="updateFactor(this.value)" />
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">عدد التلاميذ</div>
+          <div class="stat-value"><span id="studentCount">0</span> تلميذ</div>
+        </div>
+        <div style="font-size:1.4rem;">👥</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>➕ إضافة تلميذ جديد</h2>
+      <div class="form-grid">
+        <input type="text" id="newName" placeholder="اسم التلميذ" />
+        <input type="number" id="newAmount" placeholder="المبلغ (درهم)" />
+        <select id="newLevel" style="grid-column: 1 / -1;">
+          <option value="1AC">1AC</option>
+          <option value="3AC">3AC</option>
+          <option value="TC">TC</option>
+          <option value="1Bac">1Bac</option>
+          <option value="2Bac">2Bac</option>
+        </select>
+        <button class="btn btn-primary" onclick="addStudent()">إضافة التلميذ</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="بحث بالاسم..." oninput="render()" />
+        <select id="filterLevel" onchange="render()" style="max-width: 110px;">
+          <option value="ALL">الكل</option>
+          <option value="1AC">1AC</option>
+          <option value="3AC">3AC</option>
+          <option value="TC">TC</option>
+          <option value="1Bac">1Bac</option>
+          <option value="2Bac">2Bac</option>
+        </select>
+      </div>
+      <div id="studentsList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const INITIAL_DATA = [
+      { id: 1, level: "1AC", name: "معدي", amount: 117 },
+      { id: 2, level: "1AC", name: "نسيبة", amount: 117 },
+      { id: 3, level: "1AC", name: "بنت جديدة", amount: 117 },
+      { id: 4, level: "1AC", name: "ريتاج", amount: 100 },
+      { id: 5, level: "1AC", name: "بدى", amount: 117 },
+      { id: 6, level: "1AC", name: "جاد", amount: 117 },
+      { id: 7, level: "3AC", name: "آية", amount: 100 },
+      { id: 8, level: "3AC", name: "آدم البيص", amount: 117 },
+      { id: 9, level: "3AC", name: "دحوي", amount: 125 },
+      { id: 10, level: "3AC", name: "إلياس", amount: 125 },
+      { id: 11, level: "3AC", name: "نهاد", amount: 117 },
+      { id: 12, level: "TC", name: "ملاك", amount: 175 },
+      { id: 13, level: "TC", name: "ريحاب", amount: 175 },
+      { id: 14, level: "TC", name: "فردوس", amount: 150 },
+      { id: 15, level: "TC", name: "حونا", amount: 150 },
+      { id: 16, level: "TC", name: "رميساء", amount: 175 },
+      { id: 17, level: "1Bac", name: "رميساء", amount: 175 },
+      { id: 18, level: "1Bac", name: "آدم", amount: 170 }
+    ];
+    const LEVELS = ["1AC", "3AC", "TC", "1Bac", "2Bac"];
+    let students = JSON.parse(localStorage.getItem("students_data_v1")) || INITIAL_DATA;
+    let factor = parseFloat(localStorage.getItem("students_factor_v1")) || 0.6;
+    document.getElementById("factorInput").value = factor;
+
+    function save() {
+      localStorage.setItem("students_data_v1", JSON.stringify(students));
+      localStorage.setItem("students_factor_v1", String(factor));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => (t.style.display = "none"), 2200);
+    }
+
+    function updateFactor(val) {
+      const parsed = parseFloat(val);
+      if (!isNaN(parsed) && parsed >= 0) {
+        factor = parsed;
+        save();
+        render();
+      }
+    }
+
+    function addStudent() {
+      const name = document.getElementById("newName").value.trim();
+      const amount = parseFloat(document.getElementById("newAmount").value);
+      const level = document.getElementById("newLevel").value;
+      if (!name || isNaN(amount)) return showToast("عمر الاسم والمبلغ مزيان");
+      students.push({ id: Date.now(), name, amount, level });
+      document.getElementById("newName").value = "";
+      document.getElementById("newAmount").value = "";
+      save();
+      render();
+      showToast("تزاد التلميذ بنجاح ✅");
+    }
+
+    function editStudent(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      const newName = prompt("تعديل الاسم:", s.name);
+      if (newName === null) return;
+      const newAmount = prompt("تعديل المبلغ (درهم):", s.amount);
+      if (newAmount === null) return;
+      const parsed = parseFloat(newAmount);
+      if (newName.trim() && !isNaN(parsed)) {
+        s.name = newName.trim();
+        s.amount = parsed;
+        save();
+        render();
+        showToast("تعدل بنجاح ✏️");
+      }
+    }
+
+    function deleteStudent(id) {
+      if (!confirm("واش متأكد بغيتي تحيد هاد التلميذ؟")) return;
+      students = students.filter(x => x.id !== id);
+      save();
+      render();
+      showToast("تحيد التلميذ 🗑️");
+    }
+
+    function resetData() {
+      if (!confirm("واش بغيتي ترجع اللائحة الأصلية؟")) return;
+      students = JSON.parse(JSON.stringify(INITIAL_DATA));
+      factor = 0.6;
+      document.getElementById("factorInput").value = 0.6;
+      save();
+      render();
+      showToast("رجعات اللائحة الأصلية 🔄");
+    }
+
+    function copySummary() {
+      const total = students.reduce((acc, s) => acc + s.amount, 0);
+      const net = +(total * factor).toFixed(2);
+      let text = "📚 *ملخص مستحقات التلاميذ*
+
+";
+      LEVELS.forEach(lvl => {
+        const list = students.filter(s => s.level === lvl);
+        if (!list.length) return;
+        const lvlSum = list.reduce((a, b) => a + b.amount, 0);
+        text += `*${lvl}:* ${lvlSum} درهم (${list.length} تلاميذ)
+`;
+      });
+      text += `
+*المجموع الكلي:* ${total} درهم`;
+      text += `
+*الحصة الصافية (× ${factor}):* ${net} درهم`;
+      navigator.clipboard.writeText(text).then(() => showToast("تنسخ الملخص لواتساب 📋"));
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const fl = document.getElementById("filterLevel").value;
+      const total = students.reduce((acc, s) => acc + s.amount, 0);
+      const net = +(total * factor).toFixed(2);
+
+      document.getElementById("totalAmount").textContent = total;
+      document.getElementById("netAmount").textContent = net;
+      document.getElementById("factorLabel").textContent = factor;
+      document.getElementById("studentCount").textContent = students.length;
+
+      const container = document.getElementById("studentsList");
+      container.innerHTML = "";
+
+      LEVELS.forEach(lvl => {
+        if (fl !== "ALL" && fl !== lvl) return;
+        const list = students.filter(s => s.level === lvl && s.name.toLowerCase().includes(q));
+        if (!list.length) return;
+        const lvlSum = list.reduce((a, b) => a + b.amount, 0);
+        const block = document.createElement("div");
+        block.className = "level-block";
+        block.innerHTML = `
+          <div class="level-header">
+            <span>${lvl} (${list.length})</span>
+            <span>${lvlSum} درهم</span>
+          </div>
+          ${list.map(s => `
+            <div class="student-row">
+              <div class="student-info">${s.name}</div>
+              <div class="student-actions">
+                <span class="student-amount">${s.amount} DH</span>
+                <button class="icon-btn" onclick="editStudent(${s.id})">✏️</button>
+                <button class="icon-btn del" onclick="deleteStudent(${s.id})">🗑️</button>
+              </div>
+            </div>
+          `).join("")}
+        `;
+        container.appendChild(block);
+      });
+    }
+
+    render();
+
+    // Register Service Worker for PWA install
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
